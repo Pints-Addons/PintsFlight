@@ -1,5 +1,11 @@
 Pint's Flight - Changelog
 
+v1.1.3
+- Hover the stops line on the flight bar for the stops still ahead and about when you'll reach each. Click it to pick
+  a stop to land at: when that stop is next, Disembark lights up and a sound plays - one click lands you there (the game
+  won't let an add-on end a flight by itself). Right-click to fly on to the end.
+- Disembark's own messages ("landing at the next stop") work again - the bar had lost track of the flight it was on.
+
 v1.1.2
 - A flight that lands short of its destination - the game's own Request Stop button, or anything else that ends it
   early - isn't remembered as the route's time any more (Orgrimmar to Tainted Foothills was saved from a stop at

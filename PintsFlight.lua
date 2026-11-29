@@ -75,6 +75,7 @@ end
 
 ---------------------------------------------------------------- the bar
 local bar
+local flight      -- { route, start, total, estimate, stop, landAt } (declared here: the bar's buttons use it)
 -- The Disembark button is a secure frame, so the game won't let its parent bar be shown/hidden in combat;
 -- in that case wait until combat ends.
 local wantShown
@@ -140,6 +141,81 @@ local function Build()
 	end)
 	bar.land:SetScript("OnLeave", function() GameTooltip:Hide() end)
 	bar.land:Hide()
+	-- the stops line: hover for the stops still ahead (and about when you reach each); click to pick one to land at.
+	-- (Landing early takes a click on Disembark - the game won't let an add-on do it by itself - so when the stop you
+	-- picked is the next one, Disembark lights up and a sound plays: one click then lands you there.)
+	local sb = CreateFrame("Button", nil, bar)
+	sb:SetPoint("TOPLEFT", bar.stops, "TOPLEFT", -2, 2); sb:SetPoint("BOTTOMRIGHT", bar.stops, "BOTTOMRIGHT", 40, -2)
+	sb:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+	sb:SetScript("OnEnter", function(self)
+		if not flight then return end
+		local r = flight.route
+		GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+		GameTooltip:AddLine("Stops ahead")
+		local elapsed = GetTime() - flight.start
+		local at = 0
+		for i = 1, #r.hops do
+			at = at + (r.yards[i] or 0)
+			if i >= flight.stop then
+				local eta = flight.total * at / math.max(1, r.total) - elapsed
+				local nm = Short(r.hops[i][3])
+				local last = i == #r.hops
+				local mark = (flight.landAt == i) and "|cff40ff40> |r" or "   "
+				GameTooltip:AddDoubleLine(mark .. nm .. (last and "  |cff909090(destination)|r" or ""), eta > 0 and ("~" .. Clock(eta)) or "now",
+					last and 1 or 1, last and 0.82 or 1, last and 0 or 1, 0.8, 0.8, 0.8)
+			end
+		end
+		if TaxiRequestEarlyLanding then
+			GameTooltip:AddLine(" ")
+			GameTooltip:AddLine("Click: pick a stop to land at", 0.4, 1, 0.4)
+			if flight.landAt then GameTooltip:AddLine("Right-click: fly on to the end", 0.4, 1, 0.4) end
+		end
+		GameTooltip:Show()
+	end)
+	sb:SetScript("OnLeave", function() GameTooltip:Hide() end)
+	sb:SetScript("OnClick", function(self, button)
+		if not flight or not TaxiRequestEarlyLanding then return end
+		GameTooltip:Hide()
+		if button == "RightButton" then flight.landAt = nil; Print("flying on to " .. Short(flight.route.to) .. "."); return end
+		local m = PF.stopMenu
+		if not m then
+			m = CreateFrame("Frame", "PintsFlightStops", UIParent, "BackdropTemplate")
+			m:SetFrameStrata("FULLSCREEN_DIALOG"); m:EnableMouse(true); m:SetClampedToScreen(true)
+			m:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = true,
+				tileSize = 16, edgeSize = 14, insets = { left = 4, right = 4, top = 4, bottom = 4 } })
+			m:SetBackdropColor(0, 0, 0, 0.95); m.b = {}
+			tinsert(UISpecialFrames, "PintsFlightStops")
+			PF.stopMenu = m
+		end
+		if m:IsShown() then m:Hide(); return end
+		local r, items = flight.route, {}
+		for i = flight.stop, #r.hops - 1 do items[#items + 1] = { i, "Land at " .. Short(r.hops[i][3]) } end
+		items[#items + 1] = { false, "Fly on to " .. Short(r.to) }
+		for k, it in ipairs(items) do
+			local b = m.b[k]
+			if not b then
+				b = CreateFrame("Button", nil, m); b:SetSize(220, 18); b:SetPoint("TOPLEFT", 6, -6 - (k - 1) * 18)
+				b.t = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); b.t:SetPoint("LEFT", 4, 0)
+				local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(); hl:SetColorTexture(1, 0.82, 0, 0.18)
+				m.b[k] = b
+			end
+			b.t:SetText(((flight.landAt or false) == it[1] and "|cff40ff40> |r" or "   ") .. it[2])
+			b:SetScript("OnClick", function()
+				m:Hide()
+				flight.landAt = it[1] or nil; flight.landRang = nil
+				if flight.landAt then Print("will tell you when to land at " .. Short(r.hops[flight.landAt][3]) .. " - Disembark lights up then.")
+				else Print("flying on to " .. Short(r.to) .. ".") end
+			end)
+			b:Show()
+		end
+		for k = #items + 1, #m.b do m.b[k]:Hide() end
+		m:SetSize(232, #items * 18 + 12)
+		m:ClearAllPoints(); m:SetPoint("TOPLEFT", self, "BOTTOMLEFT", 0, -2); m:Show()
+	end)
+	bar.stopsBtn = sb
+	bar.landGlow = bar.land:CreateTexture(nil, "OVERLAY")
+	bar.landGlow:SetTexture("Interface\\Buttons\\UI-ActionButton-Border"); bar.landGlow:SetBlendMode("ADD")
+	bar.landGlow:SetPoint("CENTER"); bar.landGlow:SetSize(150, 60); bar.landGlow:SetVertexColor(0.3, 1, 0.3); bar.landGlow:Hide()
 	PF.Place()
 	BarShown(false)
 end
@@ -151,7 +227,6 @@ function PF.Place()
 end
 
 ---------------------------------------------------------------- the flight
-local flight      -- { route, start, total, estimate, stop }
 local function PlayerXY(mapID)
 	if not (mapID and C_Map and C_Map.GetPlayerMapPosition) then return end
 	local ok, pos = pcall(C_Map.GetPlayerMapPosition, mapID, "player")
@@ -197,7 +272,25 @@ local function OnUpdate(_, el)
 	-- Disembark: only while there's a stop before your destination to land at (the game can end a flight early only
 	-- on clients that have it - WoW Forever)
 	local show = TaxiRequestEarlyLanding ~= nil and db.disembark ~= false and (stops > 0 or flight.early) and true or false
+	-- a stop picked to land at: when it's the next one, light Disembark up (once with a sound); passed it - forget it
+	local want = flight.landAt
+	if want and flight.stop > want then flight.landAt, want = nil, nil end
+	if want then show = TaxiRequestEarlyLanding ~= nil and true or show end
 	if bar.land:IsShown() ~= show and not InCombatLockdown() then bar.land:SetShown(show) end
+	local now = want and flight.stop == want and not flight.early
+	if now then
+		bar.land:SetText("Land now!")
+		bar.landGlow:SetAlpha(0.55 + 0.45 * math.sin(GetTime() * 6)); bar.landGlow:Show()
+		if not flight.landRang then
+			flight.landRang = true
+			PlaySound(SOUNDKIT and SOUNDKIT.RAID_WARNING or 8959, "Master")
+			Print("next stop is " .. Short(flight.route.hops[want][3]) .. " - click Disembark to land there.")
+		end
+	else
+		bar.landGlow:Hide()
+		if not flight.early and bar.land:GetText() ~= "Disembark" then bar.land:SetText("Disembark") end
+	end
+	bar.stops:SetText(bar.stops:GetText() .. (want and (" |cff40ff40- land at " .. Short(flight.route.hops[want][3]) .. "|r") or ""))
 end
 function PF.Start(slot)
 	local r = PF.Route(slot)
