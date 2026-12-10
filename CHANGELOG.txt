@@ -1,5 +1,11 @@
 Pint's Flight - Changelog
 
+v1.1.4
+- WoW Forever: comes with real flight times for 113 routes, measured in game, so most flights count down exactly the
+  first time you take them. Your own flights still win.
+- Routes nobody has measured yet are added up leg by leg - each leg's measured time where there is one, the rest
+  from their length - instead of one straight-line guess, which ran short on long, winding routes.
+
 v1.1.3
 - Hover the stops line on the flight bar for the stops still ahead and about when you'll reach each. Click it to pick
   a stop to land at: when that stop is next, Disembark lights up and a sound plays - one click lands you there (the game

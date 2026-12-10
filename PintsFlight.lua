@@ -62,11 +62,24 @@ function PF.Route(slot)
 	return r
 end
 local function Key(r) return (r.from or "?") .. " > " .. (r.to or "?") end
--- seconds for a route: the time you flew it before, or an estimate from its length
+-- seconds for a route: the time you flew it before; else the time measured on it for the add-on (FlightTimes.lua,
+-- WoW Forever); else its legs added up - each leg's own measured time where there is one, the rest from their length
+-- (marked as an estimate)
+local SHIP = _G.PintsFlightTimes
+local function TimeOf(key) return db.times[key] or (SHIP and SHIP.times[key]) end
 function PF.Time(r)
-	local t = db.times[Key(r)]
+	local t = TimeOf(Key(r))
 	if t then return t, false end
-	return r.total / (db.speed or 30) + 3 * #r.hops, true
+	local speed = db.speed or (SHIP and SHIP.speed) or 30
+	local sum, from = 0, r.from
+	for h, hop in ipairs(r.hops) do
+		local leg = from and TimeOf(from .. " > " .. hop[3])
+		-- (a measured leg includes its own take-off and landing: flying on through a stop is a few seconds quicker)
+		if leg then sum = sum + leg - (h < #r.hops and 4 or 0)
+		else sum = sum + (r.yards[h] or 0) / speed + 3 end
+		from = hop[3]
+	end
+	return sum, true
 end
 local function Clock(s)
 	s = math.max(0, math.floor(s + 0.5))
