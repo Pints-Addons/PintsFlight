@@ -1,5 +1,9 @@
 Pint's Flight - Changelog
 
+v1.1.5
+- WoW Forever: flight times refreshed - 116 measured routes (3 new), and a new estimate of flight speed for routes
+  nobody has measured yet.
+
 v1.1.4
 - WoW Forever: comes with real flight times for 113 routes, measured in game, so most flights count down exactly the
   first time you take them. Your own flights still win.

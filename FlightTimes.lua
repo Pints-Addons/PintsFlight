@@ -1,7 +1,7 @@
 -- Pint's Flight: WoW Forever flight times, measured in game (rebuilt by _tools/flight_times.py). Used for routes you
 -- haven't flown yet; your own flights still win. speed: yards a second, for routes no one has measured.
 if type(issecretvalue) ~= "function" then return end   -- (WoW Forever only: its routes differ from Classic Era's)
-PintsFlightTimes = { speed = 25.3, times = {
+PintsFlightTimes = { speed = 18.37, times = {
 	["Booty Bay, Stranglethorn > Grom'gol, Stranglethorn"] = 102,
 	["Booty Bay, Stranglethorn > Kargath, Badlands"] = 407,
 	["Booty Bay, Stranglethorn > Stonard, Swamp of Sorrows"] = 267,
@@ -42,6 +42,7 @@ PintsFlightTimes = { speed = 25.3, times = {
 	["Grom'gol, Stranglethorn > Thorium Point, Searing Gorge"] = 382,
 	["Hammerfall, Arathi > Rog'mar, Riverglades"] = 326,
 	["Hammerfall, Arathi > Stonard, Swamp of Sorrows"] = 480,
+	["Kargath, Badlands > Flame Crest, Burning Steppes"] = 87,
 	["Kargath, Badlands > Grom'gol, Stranglethorn"] = 313,
 	["Kargath, Badlands > Thorium Point, Searing Gorge"] = 56,
 	["Kargath, Badlands > Undercity, Tirisfal"] = 498,
@@ -62,6 +63,7 @@ PintsFlightTimes = { speed = 25.3, times = {
 	["Orgrimmar, Durotar > Ratchet, The Barrens"] = 161,
 	["Orgrimmar, Durotar > Shadowprey Village, Desolace"] = 383,
 	["Orgrimmar, Durotar > Splintertree Post, Ashenvale"] = 90,
+	["Orgrimmar, Durotar > Summit of Eternity, Mount Hyjal"] = 347,
 	["Orgrimmar, Durotar > Sun Rock Retreat, Stonetalon Mountains"] = 260,
 	["Orgrimmar, Durotar > Tainted Foothills, Mount Hyjal"] = 310,
 	["Orgrimmar, Durotar > Thunder Bluff, Mulgore"] = 225,
@@ -84,6 +86,7 @@ PintsFlightTimes = { speed = 25.3, times = {
 	["Stonard, Swamp of Sorrows > Booty Bay, Stranglethorn"] = 260,
 	["Stonard, Swamp of Sorrows > Grom'gol, Stranglethorn"] = 189,
 	["Stonard, Swamp of Sorrows > Kargath, Badlands"] = 285,
+	["Summit of Eternity, Mount Hyjal > Camp Mojache, Feralas"] = 452,
 	["Summit of Eternity, Mount Hyjal > Everlook, Winterspring"] = 117,
 	["Sun Rock Retreat, Stonetalon Mountains > Orgrimmar, Durotar"] = 291,
 	["Sun Rock Retreat, Stonetalon Mountains > Ratchet, The Barrens"] = 201,
