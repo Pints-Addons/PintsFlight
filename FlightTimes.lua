@@ -1,7 +1,7 @@
 -- Pint's Flight: WoW Forever flight times, measured in game (rebuilt by _tools/flight_times.py). Used for routes you
 -- haven't flown yet; your own flights still win. speed: yards a second, for routes no one has measured.
 if type(issecretvalue) ~= "function" then return end   -- (WoW Forever only: its routes differ from Classic Era's)
-PintsFlightTimes = { speed = 18.37, times = {
+PintsFlightTimes = { speed = 19.28, times = {
 	["Booty Bay, Stranglethorn > Grom'gol, Stranglethorn"] = 102,
 	["Booty Bay, Stranglethorn > Kargath, Badlands"] = 407,
 	["Booty Bay, Stranglethorn > Stonard, Swamp of Sorrows"] = 267,
@@ -13,7 +13,7 @@ PintsFlightTimes = { speed = 18.37, times = {
 	["Camp Mojache, Feralas > Thunder Bluff, Mulgore"] = 260,
 	["Camp Taurajo, The Barrens > Crossroads, The Barrens"] = 80,
 	["Camp Taurajo, The Barrens > Ratchet, The Barrens"] = 131,
-	["Camp Taurajo, The Barrens > Thunder Bluff, Mulgore"] = 114,
+	["Camp Taurajo, The Barrens > Thunder Bluff, Mulgore"] = 147,
 	["Cenarion Hold, Silithus > Camp Mojache, Feralas"] = 130,
 	["Crossroads, The Barrens > Camp Taurajo, The Barrens"] = 91,
 	["Crossroads, The Barrens > Everlook, Winterspring"] = 298,
@@ -36,7 +36,7 @@ PintsFlightTimes = { speed = 18.37, times = {
 	["Gadgetzan, Tanaris > Shadowprey Village, Desolace"] = 400,
 	["Grom'gol, Stranglethorn > Booty Bay, Stranglethorn"] = 81,
 	["Grom'gol, Stranglethorn > Flame Crest, Burning Steppes"] = 113,
-	["Grom'gol, Stranglethorn > Kargath, Badlands"] = 33,
+	["Grom'gol, Stranglethorn > Kargath, Badlands"] = 327,
 	["Grom'gol, Stranglethorn > Rog'mar, Riverglades"] = 375,
 	["Grom'gol, Stranglethorn > Stonard, Swamp of Sorrows"] = 205,
 	["Grom'gol, Stranglethorn > Thorium Point, Searing Gorge"] = 382,
@@ -106,6 +106,7 @@ PintsFlightTimes = { speed = 18.37, times = {
 	["Thunder Bluff, Mulgore > Brackenwall Village, Dustwallow Marsh"] = 238,
 	["Thunder Bluff, Mulgore > Camp Taurajo, The Barrens"] = 87,
 	["Thunder Bluff, Mulgore > Crossroads, The Barrens"] = 159,
+	["Thunder Bluff, Mulgore > Everlook, Winterspring"] = 398,
 	["Thunder Bluff, Mulgore > Freewind Post, Thousand Needles"] = 204,
 	["Thunder Bluff, Mulgore > Orgrimmar, Durotar"] = 207,
 	["Thunder Bluff, Mulgore > Ratchet, The Barrens"] = 217,
