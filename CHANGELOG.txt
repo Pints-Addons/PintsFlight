@@ -1,5 +1,10 @@
 Pint's Flight - Changelog
 
+v1.1.7
+- WoW Forever: flight times refreshed - 120 measured routes. New: Camp Mojache to Marshal's Refuge (both ways) and
+  Thunder Bluff to Gadgetzan. A few others fine-tuned by a second or a few, and a fresh estimate of flight speed for
+  routes nobody has measured yet.
+
 v1.1.6
 - WoW Forever: flight times refreshed - 117 measured routes. New: Thunder Bluff to Everlook. Corrected: Grom'gol to
   Kargath (5m 27s, was a wrong 33 seconds) and Camp Taurajo to Thunder Bluff (2m 27s). A fresh estimate of flight speed for

@@ -1,7 +1,7 @@
 -- Pint's Flight: WoW Forever flight times, measured in game (rebuilt by _tools/flight_times.py). Used for routes you
 -- haven't flown yet; your own flights still win. speed: yards a second, for routes no one has measured.
 if type(issecretvalue) ~= "function" then return end   -- (WoW Forever only: its routes differ from Classic Era's)
-PintsFlightTimes = { speed = 19.28, times = {
+PintsFlightTimes = { speed = 23.65, times = {
 	["Booty Bay, Stranglethorn > Grom'gol, Stranglethorn"] = 102,
 	["Booty Bay, Stranglethorn > Kargath, Badlands"] = 407,
 	["Booty Bay, Stranglethorn > Stonard, Swamp of Sorrows"] = 267,
@@ -9,6 +9,7 @@ PintsFlightTimes = { speed = 19.28, times = {
 	["Brackenwall Village, Dustwallow Marsh > Thunder Bluff, Mulgore"] = 225,
 	["Camp Mojache, Feralas > Brackenwall Village, Dustwallow Marsh"] = 421,
 	["Camp Mojache, Feralas > Gadgetzan, Tanaris"] = 201,
+	["Camp Mojache, Feralas > Marshal's Refuge, Un'Goro Crater"] = 222,
 	["Camp Mojache, Feralas > Ratchet, The Barrens"] = 316,
 	["Camp Mojache, Feralas > Thunder Bluff, Mulgore"] = 260,
 	["Camp Taurajo, The Barrens > Crossroads, The Barrens"] = 80,
@@ -46,6 +47,7 @@ PintsFlightTimes = { speed = 19.28, times = {
 	["Kargath, Badlands > Grom'gol, Stranglethorn"] = 313,
 	["Kargath, Badlands > Thorium Point, Searing Gorge"] = 56,
 	["Kargath, Badlands > Undercity, Tirisfal"] = 498,
+	["Marshal's Refuge, Un'Goro Crater > Camp Mojache, Feralas"] = 224,
 	["Marshal's Refuge, Un'Goro Crater > Shadowprey Village, Desolace"] = 424,
 	["Moonglade > Bloodvenom Post, Felwood"] = 157,
 	["Moonglade > Summit of Eternity, Mount Hyjal"] = 261,
@@ -54,13 +56,13 @@ PintsFlightTimes = { speed = 19.28, times = {
 	["Orgrimmar, Durotar > Camp Mojache, Feralas"] = 362,
 	["Orgrimmar, Durotar > Camp Taurajo, The Barrens"] = 200,
 	["Orgrimmar, Durotar > Cenarion Hold, Silithus"] = 492,
-	["Orgrimmar, Durotar > Crossroads, The Barrens"] = 110,
+	["Orgrimmar, Durotar > Crossroads, The Barrens"] = 111,
 	["Orgrimmar, Durotar > Everlook, Winterspring"] = 320,
 	["Orgrimmar, Durotar > Freewind Post, Thousand Needles"] = 294,
 	["Orgrimmar, Durotar > Gadgetzan, Tanaris"] = 417,
-	["Orgrimmar, Durotar > Marshal's Refuge, Un'Goro Crater"] = 494,
+	["Orgrimmar, Durotar > Marshal's Refuge, Un'Goro Crater"] = 491,
 	["Orgrimmar, Durotar > Moonglade"] = 361,
-	["Orgrimmar, Durotar > Ratchet, The Barrens"] = 161,
+	["Orgrimmar, Durotar > Ratchet, The Barrens"] = 162,
 	["Orgrimmar, Durotar > Shadowprey Village, Desolace"] = 383,
 	["Orgrimmar, Durotar > Splintertree Post, Ashenvale"] = 90,
 	["Orgrimmar, Durotar > Summit of Eternity, Mount Hyjal"] = 347,
@@ -108,6 +110,7 @@ PintsFlightTimes = { speed = 19.28, times = {
 	["Thunder Bluff, Mulgore > Crossroads, The Barrens"] = 159,
 	["Thunder Bluff, Mulgore > Everlook, Winterspring"] = 398,
 	["Thunder Bluff, Mulgore > Freewind Post, Thousand Needles"] = 204,
+	["Thunder Bluff, Mulgore > Gadgetzan, Tanaris"] = 290,
 	["Thunder Bluff, Mulgore > Orgrimmar, Durotar"] = 207,
 	["Thunder Bluff, Mulgore > Ratchet, The Barrens"] = 217,
 	["Thunder Bluff, Mulgore > Sun Rock Retreat, Stonetalon Mountains"] = 181,
@@ -115,7 +118,7 @@ PintsFlightTimes = { speed = 19.28, times = {
 	["Undercity, Tirisfal > Kargath, Badlands"] = 337,
 	["Undercity, Tirisfal > Light's Hope Chapel, Eastern Plaguelands"] = 262,
 	["Undercity, Tirisfal > Revantusk Village, The Hinterlands"] = 285,
-	["Undercity, Tirisfal > Tarren Mill, Hillsbrad"] = 141,
+	["Undercity, Tirisfal > Tarren Mill, Hillsbrad"] = 136,
 	["Undercity, Tirisfal > The Sepulcher, Silverpine Forest"] = 106,
 	["Undercity, Tirisfal > Thorium Point, Searing Gorge"] = 370,
 	["Zoram'gar Outpost, Ashenvale > Crossroads, The Barrens"] = 228,
