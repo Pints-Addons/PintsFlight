@@ -1,5 +1,11 @@
 Pint's Flight - Changelog
 
+v1.1.8
+- WoW Forever: flight times refreshed - 125 measured routes. New: Brackenwall Village to Gadgetzan, Everlook to
+  Orgrimmar, Freewind Post to Splintertree Post, Grom'gol to Flame Crest, Light's Hope Chapel to Undercity and
+  Revantusk Village to Hammerfall. A couple of others fine-tuned, and a fresh estimate of flight speed for routes nobody
+  has measured yet.
+
 v1.1.7
 - WoW Forever: flight times refreshed - 120 measured routes. New: Camp Mojache to Marshal's Refuge (both ways) and
   Thunder Bluff to Gadgetzan. A few others fine-tuned by a second or a few, and a fresh estimate of flight speed for
