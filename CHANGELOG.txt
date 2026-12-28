@@ -1,5 +1,9 @@
 Pint's Flight - Changelog
 
+v1.1.9
+- WoW Forever: flight times refreshed - 126 measured routes. New: Rog'mar (Riverglades) to Booty Bay. A fresh
+  estimate of flight speed for routes nobody has measured yet.
+
 v1.1.8
 - WoW Forever: flight times refreshed - 125 measured routes. New: Brackenwall Village to Gadgetzan, Everlook to
   Orgrimmar, Freewind Post to Splintertree Post, Grom'gol to Flame Crest, Light's Hope Chapel to Undercity and

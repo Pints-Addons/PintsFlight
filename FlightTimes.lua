@@ -1,7 +1,7 @@
 -- Pint's Flight: WoW Forever flight times, measured in game (rebuilt by _tools/flight_times.py). Used for routes you
 -- haven't flown yet; your own flights still win. speed: yards a second, for routes no one has measured.
 if type(issecretvalue) ~= "function" then return end   -- (WoW Forever only: its routes differ from Classic Era's)
-PintsFlightTimes = { speed = 20.42, times = {
+PintsFlightTimes = { speed = 23.73, times = {
 	["Booty Bay, Stranglethorn > Grom'gol, Stranglethorn"] = 102,
 	["Booty Bay, Stranglethorn > Kargath, Badlands"] = 407,
 	["Booty Bay, Stranglethorn > Stonard, Swamp of Sorrows"] = 267,
@@ -82,6 +82,7 @@ PintsFlightTimes = { speed = 20.42, times = {
 	["Ratchet, The Barrens > Thunder Bluff, Mulgore"] = 250,
 	["Revantusk Village, The Hinterlands > Hammerfall, Arathi"] = 93,
 	["Revantusk Village, The Hinterlands > Tarren Mill, Hillsbrad"] = 159,
+	["Rog'mar, Riverglades > Booty Bay, Stranglethorn"] = 512,
 	["Rog'mar, Riverglades > Flame Crest, Burning Steppes"] = 133,
 	["Rog'mar, Riverglades > Stonard, Swamp of Sorrows"] = 154,
 	["Shadowprey Village, Desolace > Camp Mojache, Feralas"] = 196,
